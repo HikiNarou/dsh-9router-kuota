@@ -29,7 +29,6 @@ jobs:
           set -euo pipefail
           cd dist
           sha256sum --check SHA256SUMS
-          unzip -tq ./*.zip
-          unzip -q ./*.zip -d unpacked
+          python -m zipfile -e ./*.zip unpacked
           cd unpacked/dsh-9router-kuota-*/dist
           sha256sum --check SHA256SUMS
