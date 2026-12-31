@@ -1,8 +1,7 @@
 {
   "name": "dsh-9router-kuota",
-  "version": "1.2.0",
-  "description": "Indikator sisa kuota Codex di kolom prompt dan sidebar DSH dengan dukungan login dashboard 9Router lokal.",
-  "private": true,
+  "version": "1.3.0",
+  "description": "Monitor kuota semua koneksi aktif 9Router di DSH, dengan jadwal reset dan penukaran kredit reset Codex serta Claude Code.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -10,14 +9,22 @@
     "node": ">=22.19.0"
   },
   "main": "./lib/index.js",
+  "scripts": {
+    "test": "node --check lib/client.js && node --test",
+    "build": "node scripts/build.js"
+  },
   "exports": {
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
     "./package.json": "./package.json",
-    "./cordis.patch.yml": "./cordis.patch.yml"
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
   },
   "files": [
     "lib",
+    "locale/*.json",
+    "icon.svg",
     "cordis.patch.yml",
     "README.md",
     "LICENSE"

@@ -46,8 +46,11 @@ function mount() {
     clearTimeout(id) { jobs.delete(id) },
     async fetch() {
       calls++
-      const info = locked ? { status: 'login' } :
-        { status: 'ok', session: { pct: 29 }, weekly: { pct: 52 }, index: 1, total: 1, at: now }
+      const account = { provider: 'codex', ref: 'a'.repeat(24) }
+      const info = locked ? { status: 'login' } : {
+        status: 'ok', ...account, accounts: [account], index: 1, total: 1, at: now,
+        quotas: [{ name: 'session', pct: 29 }, { name: 'weekly', pct: 52 }],
+      }
       return { status: 200, json: async () => info }
     },
   })
@@ -107,7 +110,8 @@ test('a locked dashboard offers sign-in and keeps token totals in the details', 
     },
   }).children
   await ui.advance()
-  assert.match(text(render()[1]), /29%.*52%/)
+  assert.match(text(render()[1]), /Codex.*29%.*52%/)
+  assert.match(text(render()[2]), /1\. Codex · #aaaaaa/)
   ui.lock()
   monitor.refresh()
   await ui.advance()

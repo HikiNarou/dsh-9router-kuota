@@ -1,8 +1,8 @@
 # 9Router Kuota
 
-See your remaining **Codex quota** beside the model picker in [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). The indicator stays visible when you hide the sidebar.
+Check quota, balances and reset times for **any active 9Router connection** beside the model picker in [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). Choose a Codex, Claude Code, Kimi AI, Qwen or custom account in either the composer or sidebar. Your selection only changes the monitor, not how 9Router routes requests.
 
-[**Download v1.2.0**](https://github.com/HikiNarou/dsh-9router-kuota/releases/download/v1.2.0/dsh-9router-kuota-1.2.0.tgz) · [Bahasa Indonesia](docs/README.id.md) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)
+[**Download v1.3.0**](https://github.com/HikiNarou/dsh-9router-kuota/releases/tag/v1.3.0) · [Bahasa Indonesia](docs/README.id.md) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)
 
 ![Illustration of the DSH composer and 9Router detail panel showing example five-hour and weekly quotas](.github/assets/preview.svg)
 
@@ -10,24 +10,31 @@ See your remaining **Codex quota** beside the model picker in [DeepSeek Harness]
 
 ## Install
 
-Use a local [9Router](https://github.com/decolua/9router) instance on `127.0.0.1:20128` with at least one active Codex account.
+Use DSH 0.4.0-rc.1 and [9Router](https://github.com/decolua/9router) on `127.0.0.1:20128` with at least one active connection. Choose **one** installation method:
 
-1. Save the [release tarball](https://github.com/HikiNarou/dsh-9router-kuota/releases/tag/v1.2.0) somewhere permanent. Keep the `.tgz` intact.
-2. In DSH, open **Plugins → Add plugin → Install a third-party plugin**. Paste the full path to the file, without quotes, then select **Install** and **Enable now** if prompted.
-3. Open a workspace session. Select **9R** beside the model picker. If prompted, select **Hubungkan 9Router** and sign in with your **local 9Router dashboard password** in the dedicated field.
+- **Desktop, any supported OS:** keep the [npm package](https://github.com/HikiNarou/dsh-9router-kuota/releases/download/v1.3.0/dsh-9router-kuota-1.3.0.tgz) intact in a permanent folder. In **Plugins → Add plugin → Install a third-party plugin**, paste the full path without quotes, select **Install**, then **Enable now** if prompted.
+- **Windows x64:** open DSH Desktop once to create your profile, close it and run the [unsigned installer](https://github.com/HikiNarou/dsh-9router-kuota/releases/download/v1.3.0/dsh-9router-kuota-1.3.0-windows-amd64.exe) as your regular user. It registers the same package with the bundled Desktop CLI. Use the `.tgz` instead if your system requires signed executables.
+- **DSH Web:** run `dsh plugin --profile web add "/absolute/path/to/dsh-9router-kuota-1.3.0.tgz" --ignore-scripts` using the Web CLI. Installing a module with npm alone does not register a DSH plugin.
 
-On Windows, use **Shift + right-click → Copy as path** in File Explorer. When upgrading, confirm that Plugins shows **1.2.0** after restarting DSH.
+The [full project ZIP](https://github.com/HikiNarou/dsh-9router-kuota/releases/download/v1.3.0/dsh-9router-kuota-1.3.0.zip) contains the sources, tests and both installers under `dist/`. Verify downloaded files against [SHA256SUMS](https://github.com/HikiNarou/dsh-9router-kuota/releases/download/v1.3.0/SHA256SUMS).
+
+Restart DSH and confirm **1.3.0** is enabled in Plugins. Open a workspace session and select **9R** beside the model picker. If prompted, select **Hubungkan 9Router** and enter your **local 9Router dashboard password** in the dedicated field.
 
 ## Read the indicator
 
 | In the panel | What it means |
 | --- | --- |
-| **5 jam** · **Mingguan** | Percent remaining in the five-hour and weekly windows. A dash means no current reading. |
-| **Sisa Codex · 1/2** | First of two active accounts in 9Router priority order. The arrows select which account to inspect. Routing stays with 9Router. |
+| **Sisa kuota · 1/2** | First of two active accounts in priority order. Use the list or arrows to switch. The code beside a masked email distinguishes accounts in the current view. |
+| **5 jam** · **Mingguan** | Percent remaining in the five-hour and weekly windows. Open the panel for all reported limits, including model-specific windows, balances and local reset times. |
+| **Pemakaian 9Router hari ini** | Today's requests and tokens for this connection when no quota is available. The plugin never infers a remaining percentage from token usage. |
 | **Segarkan** · **Jeda** | Refresh now or pause both views. The active monitor checks every five minutes. |
 | **Token sesi DSH** | Input and output tokens for this session. Only 9Router supplies the account percentages. |
 
-Open **Kuota** to compare the selected account with Quota Tracker, or **Usage** for request and token statistics. Reset times follow your device clock.
+## Reset quota
+
+9Router 0.6.5 exposes manual resets only for eligible **Codex** (OAuth or access token) and **Claude Code** (OAuth) accounts. Check the selected account, then choose **Reset**. **Batal** cancels; **Gunakan 1 kredit** can spend one non-refundable credit. The plugin rechecks eligibility before submitting and never retries a reset automatically. If the result is unclear, open **Kuota** to verify the credit balance before retrying.
+
+For all providers the monitor refreshes after a reported reset time. **Segarkan** only fetches new readings; it cannot reset a limit or change the provider's schedule.
 
 ## Local access
 
@@ -37,15 +44,16 @@ The plugin keeps its own dashboard session in memory. **Putuskan** removes it. T
 
 ## Development
 
-Use Node.js 22.19+ and npm. The release includes its [third-party notices](lib/vendor/NOTICES.txt). No dependency install is required to run the tests or build.
+Use Node.js 22.19+ and npm. No npm dependency install is required. The release includes [third-party notices](lib/vendor/NOTICES.txt).
 
 ```sh
-node --test
-node scripts/pack.mjs v1.2.0
+npm test
+node scripts/pack.mjs v1.3.0  # npm package and checksum only
+npm run build                # tests, npm package, Windows installer, ZIP and SHA256SUMS
 ```
 
-The build puts the installable archive and `SHA256SUMS` in `dist/`. It ships the [Indonesian guide](docs/README.id.md) as the package README. The `private` field in `package.json` prevents accidental npm publication. Install from GitHub Releases.
+The full build needs Go and either Windows `tar.exe` (bsdtar) or `zip` on Linux. Artifacts go to `dist/`. The npm package ships the [Indonesian guide](docs/README.id.md) as its README. Releases are distributed on GitHub, not published to the npm registry.
 
-**Test coverage** · DSH 0.4.0-rc.1 web profile on Linux, password login against 9Router 0.6.5, and simulated Codex quotas. Windows Desktop and live subscription readings remain unverified.
+Tests use a temporary loopback server and simulated provider data. They cover login isolation, account selection, quota formats, refresh timing and credit redemption without spending any real credits.
 
 An independent plugin for DeepSeek Harness and 9Router.

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Monitor kuota 9Router",
+    "description": "Buka 9R di kolom prompt atau Cek sisa di sidebar. Pilih koneksi aktif untuk melihat kuota yang dilaporkan 9Router lokal atau pemakaian hari ini. Reset manual memakai satu kredit Codex atau Claude Code setelah konfirmasi. Provider lain mengikuti jadwal masing-masing. Sesi dashboard hanya disimpan di memori."
+  }
+}

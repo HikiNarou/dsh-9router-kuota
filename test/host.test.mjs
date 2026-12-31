@@ -33,12 +33,11 @@ const router = http.createServer(async (req, res) => {
     return reply({ success: true })
   }
   if (!signedIn) return reply({}, 401)
-  if (url.pathname === '/api/providers/client') {
-    const page = Number(url.searchParams.get('page'))
-    if (url.searchParams.get('provider') !== 'codex') return reply({}, 400)
+  if (url.pathname === '/api/providers') {
     return reply({
-      connections: [{ provider: 'codex', id: 'sample-' + page, email: 'demo@example.invalid' }],
-      pagination: { page, total: 3 },
+      connections: [1, 2, 3].map(priority => ({
+        provider: 'codex', id: 'sample-' + priority, email: 'demo@example.invalid', priority,
+      })),
     })
   }
   if (url.pathname === '/api/usage/sample-1') {

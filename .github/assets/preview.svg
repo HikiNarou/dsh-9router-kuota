@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1152" height="416" viewBox="0 0 1152 416" role="img" aria-labelledby="title description">
   <title id="title">9Router Kuota in the DeepSeek Harness composer</title>
-  <desc id="description">Illustrative data. The 9R button beside the model picker shows 78 percent remaining for five hours and 46 percent for the week. The detail card shows reset times.</desc>
+  <desc id="description">Illustrative Codex account selected in a multi-provider list. Its five-hour and weekly quotas have 78 and 46 percent remaining. One reset credit is available.</desc>
   <defs>
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1" fill="#8291aa" opacity=".14"/>
@@ -41,9 +41,11 @@
       <text class="s muted" x="80" y="5">Workspace Write</text>
       <use href="#down" x="205" y="-4"/>
     </g>
-    <g transform="translate(252 116)">
-      <rect width="302" height="40" rx="20" fill="#19332f" stroke="#45ae93"/>
+    <g transform="translate(246 116)">
+      <rect width="352" height="40" rx="20" fill="#19332f" stroke="#45ae93"/>
       <text x="13" y="25" class="s b green">9R</text>
+      <text x="43" y="25" class="s">Codex</text>
+      <g transform="translate(50)">
       <circle cx="52" cy="20" r="6.5" fill="none" stroke="#35534e" stroke-width="3"/>
       <circle cx="52" cy="20" r="6.5" class="g" stroke-width="3" stroke-dasharray="31.86 41" transform="rotate(-90 52 20)"/>
       <text x="67" y="25" class="s">5 jam</text><text x="111" y="25" class="s b">78%</text>
@@ -51,24 +53,28 @@
       <circle cx="168" cy="20" r="6.5" fill="none" stroke="#35534e" stroke-width="3"/>
       <circle cx="168" cy="20" r="6.5" class="g" stroke-width="3" stroke-dasharray="18.79 41" transform="rotate(-90 168 20)"/>
       <text x="183" y="25" class="s">Mingguan</text><text x="261" y="25" class="s b">46%</text>
+      </g>
     </g>
-    <text x="574" y="141" class="f">Codex</text><use href="#down" x="626" y="132"/>
+    <use href="#down" x="619" y="132"/>
     <circle cx="662" cy="136" r="18" fill="#467df0"/>
     <path stroke="#fff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M662 144v-16m-7 7 7-7 7 7"/>
     <path class="g" stroke-width="1.6" stroke-dasharray="4 5" d="M406 157v44q0 13 13 13h290q12 0 12-12v-97q0-12 12-12h10"/>
     <circle cx="406" cy="157" r="3" fill="#62dfbc"/>
     <text x="0" y="220" class="k">9R  /  COMPOSER</text>
   </g>
-  <g transform="translate(786 34)">
-    <rect width="326" height="348" rx="20" fill="url(#panel)" stroke="#454d53"/>
+  <g transform="translate(786 12)">
+    <rect width="326" height="392" rx="20" fill="url(#panel)" stroke="#454d53"/>
     <text class="b" x="22" y="37" style="font-size:19px">9Router</text>
     <path class="icon" d="m290 24 12 12m-12 0 12-12"/>
-    <text x="22" y="78" class="f">Sisa Codex · 1/2</text>
+    <text x="22" y="78" class="f">Sisa kuota · 1/4</text>
     <g transform="translate(184 58)">
       <rect width="26" height="26" rx="7" fill="#373d43"/><rect x="32" width="26" height="26" rx="7" fill="#373d43"/>
       <rect x="64" width="26" height="26" rx="7" fill="#373d43"/><rect x="96" width="26" height="26" rx="7" fill="#373d43"/>
       <path class="icon" d="m15 8-5 5 5 5m28-10 5 5-5 5m40-7a6 6 0 1 0-1 6m1-10v5h-5m28-4v10m6-10v10"/>
     </g>
+    <rect x="22" y="99" width="282" height="32" rx="7" fill="#171e22" stroke="#454d53"/>
+    <text x="32" y="120" class="s">1. Codex · a***@e*** #2fab19</text><use href="#down" x="282" y="111"/>
+    <g transform="translate(0 44)">
     <text x="22" y="119" class="f">5 jam</text><text x="116" y="119" class="s muted">Reset 31 Des, 14.30</text>
     <text x="304" y="119" class="f b" text-anchor="end">78%</text>
     <rect x="22" y="131" width="282" height="6" rx="3" fill="#3d484c"/><rect x="22" y="131" width="220" height="6" rx="3" fill="#49c8a6"/>
@@ -76,12 +82,14 @@
     <text x="304" y="171" class="f b" text-anchor="end">46%</text>
     <rect x="22" y="183" width="282" height="6" rx="3" fill="#3d484c"/><rect x="22" y="183" width="130" height="6" rx="3" fill="#49c8a6"/>
     <text x="22" y="221" class="s muted">Dicek 13.45 · tiap 5 menit</text>
-    <circle cx="26" cy="256" r="4" fill="#49c8a6"/>
-    <text x="39" y="261" class="s">9Router terhubung</text>
-    <text x="302" y="261" text-anchor="end" class="s muted">Putuskan</text>
+    <text x="22" y="261" class="s b">Reset kuota</text>
+    <text x="153" y="261" class="s muted">1 kredit</text>
+    <rect x="230" y="240" width="74" height="32" rx="7" fill="#373d43"/>
+    <text x="267" y="261" text-anchor="middle" class="s">Reset</text>
     <rect x="22" y="288" width="136" height="38" rx="9" fill="#373e43"/>
     <rect x="168" y="288" width="136" height="38" rx="9" fill="#373e43"/>
     <text x="61" y="313" class="f">Kuota</text><use href="#arrow" color="#c3cdd4" x="111" y="301"/>
     <text x="203" y="313" class="f">Usage</text><use href="#arrow" color="#c3cdd4" x="257" y="301"/>
+    </g>
   </g>
 </svg>

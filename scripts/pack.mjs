@@ -15,7 +15,7 @@ if (tag && tag !== 'v' + pkg.version) throw new Error('Tag and package version d
 mkdirSync(out, { recursive: true })
 const stage = mkdtempSync(join(tmpdir(), 'dsh-9router-'))
 try {
-  for (const entry of ['package.json', 'cordis.patch.yml', 'lib', 'LICENSE']) {
+  for (const entry of ['package.json', 'cordis.patch.yml', 'lib', 'locale', 'icon.svg', 'LICENSE']) {
     cpSync(join(root, entry), join(stage, entry), { recursive: true })
   }
   cpSync(join(root, 'docs', 'README.id.md'), join(stage, 'README.md'))

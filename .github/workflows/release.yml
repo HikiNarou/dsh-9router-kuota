@@ -26,8 +26,7 @@ jobs:
         with:
           node-version: '24.24.0'
           package-manager-cache: false
-      - run: node --test
-      - name: Validate tag and assemble the plugin
+      - name: Validate tag, test and assemble the plugin
         shell: bash
         run: |
           set -euo pipefail
@@ -36,10 +35,10 @@ jobs:
             test "$GITHUB_REF_NAME" = "$tag"
           fi
           grep -qF "$tag" docs/release.md
-          node scripts/pack.mjs "$tag"
-          (cd dist && sha256sum --check SHA256SUMS)
+          npm run build -- "$tag"
+          (cd dist && sha256sum --check SHA256SUMS && unzip -tq ./*.zip)
           echo "TAG=$tag" >> "$GITHUB_ENV"
-      - name: Publish the archive and checksum
+      - name: Publish the plugin, Windows installer, project ZIP and checksums
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -52,5 +51,5 @@ jobs:
             echo "Tag already exists. Dispatch the workflow on that tag instead."
             exit 1
           fi
-          gh release create "$TAG" dist/*.tgz dist/SHA256SUMS \
+          gh release create "$TAG" dist/*.tgz dist/*.exe dist/*.zip dist/SHA256SUMS \
             "${args[@]}" --title "9Router Kuota $TAG" --notes-file docs/release.md
