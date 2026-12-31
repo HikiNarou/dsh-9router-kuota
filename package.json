@@ -1,0 +1,38 @@
+{
+  "name": "dsh-9router-kuota",
+  "version": "1.2.0",
+  "description": "Indikator sisa kuota Codex di kolom prompt dan sidebar DSH dengan dukungan login dashboard 9Router lokal.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "dsh": ">=0.4.0-rc.1 <0.4.1-0",
+    "node": ">=22.19.0"
+  },
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+# Changelog
+
+## [1.2.0](https://github.com/HikiNarou/dsh-9router-kuota/releases/tag/v1.2.0)
+
+- Sign in to a password-protected local 9Router dashboard from the indicator.
+- Show **Hubungkan** when sign-in is required. Keep session token counts in the detail panel.
+- Disconnect the plugin session without affecting the dashboard in your browser.
+
+## 1.1.0
+
+- Added a quota indicator beside the model picker that works with the sidebar collapsed.
+- Shared one refresh timer and account selection across the composer and sidebar.
+- Added session token totals, manual refresh and pause controls.
+
+## 1.0.0
+
+- Added a sidebar monitor for five-hour and weekly Codex quota windows.
+- Added account selection, local reset times, and shortcuts to Quota Tracker and Usage.
